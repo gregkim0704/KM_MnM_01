@@ -1,0 +1,837 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>엠앤엠 - DCT, A/T, 감속기 전문 재제조 업체</title>
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* 네비게이션 */
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #60a5fa;
+        }
+
+        /* 히어로 섹션 */
+        .hero {
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            color: white;
+            padding: 150px 2rem 100px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            animation: fadeInUp 1s ease;
+        }
+
+        .hero p {
+            font-size: 1.5rem;
+            margin-bottom: 2rem;
+            animation: fadeInUp 1.2s ease;
+        }
+
+        .hero-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            animation: fadeInUp 1.4s ease;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* 섹션 공통 스타일 */
+        section {
+            padding: 80px 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            color: #0a2463;
+            margin-bottom: 3rem;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: linear-gradient(90deg, #0a2463, #60a5fa);
+            border-radius: 2px;
+        }
+
+        /* 회사 소개 */
+        .intro-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .intro-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+        }
+
+        .intro-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+        }
+
+        .intro-card h3 {
+            color: #0a2463;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .intro-card p {
+            color: #666;
+            line-height: 1.8;
+        }
+
+        /* 통계 섹션 */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            text-align: center;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            color: white;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* 회사 상세 정보 */
+        .company-details {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 4rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+        }
+
+        .detail-item {
+            padding: 1.5rem;
+            border-left: 4px solid #0a2463;
+            background: #f8fafc;
+            border-radius: 10px;
+            transition: all 0.3s;
+        }
+
+        .detail-item:hover {
+            background: white;
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        .detail-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+        }
+
+        .detail-value {
+            font-size: 1.3rem;
+            color: #0a2463;
+            font-weight: bold;
+        }
+
+        .detail-value.highlight {
+            font-size: 1.5rem;
+            color: #d97706;
+        }
+
+        /* 핵심 역량 */
+        .capabilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .capability-card {
+            background: #f8fafc;
+            padding: 2.5rem;
+            border-radius: 15px;
+            border-left: 5px solid #0a2463;
+            transition: all 0.3s;
+        }
+
+        .capability-card:hover {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .capability-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .capability-card h3 {
+            color: #0a2463;
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+        }
+
+        .capability-list {
+            list-style: none;
+            color: #666;
+        }
+
+        .capability-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .capability-list li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0a2463;
+            font-weight: bold;
+        }
+
+        /* 제품 섹션 */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-card {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .product-header {
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            color: white;
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .product-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-capacity {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-top: 1rem;
+        }
+
+        .product-body {
+            padding: 2rem;
+        }
+
+        /* 인증 섹션 */
+        .certifications {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .cert-card {
+            background: white;
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+
+        .cert-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .cert-card h3 {
+            color: #0a2463;
+            font-size: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        /* 연혁 타임라인 */
+        .timeline {
+            position: relative;
+            padding: 2rem 0;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, #0a2463, #60a5fa);
+        }
+
+        .timeline-item {
+            display: flex;
+            justify-content: flex-start;
+            margin-bottom: 3rem;
+            position: relative;
+        }
+
+        .timeline-item:nth-child(even) {
+            flex-direction: row-reverse;
+        }
+
+        .timeline-content {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            width: 45%;
+        }
+
+        .timeline-year {
+            background: #0a2463;
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 25px;
+            font-weight: bold;
+            display: inline-block;
+            margin-bottom: 1rem;
+        }
+
+        /* 연락처 */
+        .contact-info {
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            color: white;
+            padding: 4rem 2rem;
+            border-radius: 15px;
+            text-align: center;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .contact-item h3 {
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .contact-item p {
+            opacity: 0.9;
+        }
+
+        /* 푸터 */
+        footer {
+            background: #1a1a1a;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* 모바일 반응형 */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1.2rem;
+            }
+
+            section h2 {
+                font-size: 2rem;
+            }
+
+            .timeline::before {
+                left: 20px;
+            }
+
+            .timeline-content {
+                width: calc(100% - 60px);
+                margin-left: 60px;
+            }
+
+            .timeline-item:nth-child(even) .timeline-content {
+                margin-left: 60px;
+            }
+        }
+
+        /* 스크롤 애니메이션 */
+        .fade-in {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: opacity 0.6s, transform 0.6s;
+        }
+
+        .fade-in.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    </style>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script type="text/babel">
+        const { useState, useEffect } = React;
+
+        function App() {
+            const [scrolled, setScrolled] = useState(false);
+
+            useEffect(() => {
+                const handleScroll = () => {
+                    setScrolled(window.scrollY > 50);
+
+                    // 스크롤 애니메이션
+                    const elements = document.querySelectorAll('.fade-in');
+                    elements.forEach(el => {
+                        const rect = el.getBoundingClientRect();
+                        if (rect.top < window.innerHeight - 100) {
+                            el.classList.add('visible');
+                        }
+                    });
+                };
+
+                window.addEventListener('scroll', handleScroll);
+                return () => window.removeEventListener('scroll', handleScroll);
+            }, []);
+
+            const scrollToSection = (id) => {
+                document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+            };
+
+            return (
+                <>
+                    <nav>
+                        <div className="nav-container">
+                            <div className="logo">㈜ 엠앤엠</div>
+                            <ul className="nav-links">
+                                <li><a href="#home" onClick={() => scrollToSection('home')}>홈</a></li>
+                                <li><a href="#about" onClick={() => scrollToSection('about')}>회사소개</a></li>
+                                <li><a href="#products" onClick={() => scrollToSection('products')}>제품</a></li>
+                                <li><a href="#capabilities" onClick={() => scrollToSection('capabilities')}>핵심역량</a></li>
+                                <li><a href="#history" onClick={() => scrollToSection('history')}>연혁</a></li>
+                                <li><a href="#contact" onClick={() => scrollToSection('contact')}>연락처</a></li>
+                            </ul>
+                        </div>
+                    </nav>
+
+                    <section id="home" className="hero">
+                        <h1>㈜ 엠앤엠</h1>
+                        <p>DCT, A/T, 감속기 전문 재제조 업체</p>
+                        <div className="hero-subtitle">
+                            글로벌 변속기 재제조 업체로 도약을 위해 최선을 다하겠습니다
+                        </div>
+                    </section>
+
+                    <section id="about">
+                        <h2>회사 소개</h2>
+                        <div className="intro-grid fade-in">
+                            <div className="intro-card">
+                                <h3>⚙️ 재생 노하우 축적</h3>
+                                <p>다년간의 경험과 기술력으로 축적된 변속기 재생 전문 지식</p>
+                            </div>
+                            <div className="intro-card">
+                                <h3>🏭 완전 재생 공정 완비</h3>
+                                <p>분해부터 조립, 검사까지 모든 공정이 완벽하게 구축된 시스템</p>
+                            </div>
+                            <div className="intro-card">
+                                <h3>💻 MES, Interlocking 시스템 구축</h3>
+                                <p>최첨단 생산관리 시스템으로 품질과 생산성 향상</p>
+                            </div>
+                            <div className="intro-card">
+                                <h3>🔬 V/Body 청정도 룸 구축</h3>
+                                <p>분해룸(2만 클라스), 조립룸(3천 클라스)의 최적 환경 유지</p>
+                            </div>
+                            <div className="intro-card">
+                                <h3>👨‍🔧 숙련된 기술력 보유</h3>
+                                <p>분해, 조립 기술 기능자 보유 및 재생 관련 장비 셋업 기술 보유</p>
+                            </div>
+                            <div className="intro-card">
+                                <h3>✅ 품질 관리 시스템</h3>
+                                <p>IATF 16949, ISO 45001 인증 및 1600ppm 이하 불량률</p>
+                            </div>
+                        </div>
+
+                        <div className="stats-grid fade-in" style={{marginTop: '4rem'}}>
+                            <div className="stat-card">
+                                <div className="stat-number">2018</div>
+                                <div className="stat-label">설립년도</div>
+                            </div>
+                            <div className="stat-card">
+                                <div className="stat-number">15,100</div>
+                                <div className="stat-label">년간 생산능력 (대)</div>
+                            </div>
+                            <div className="stat-card">
+                                <div className="stat-number">44</div>
+                                <div className="stat-label">직원 수 (명)</div>
+                            </div>
+                            <div className="stat-card">
+                                <div className="stat-number">3,082</div>
+                                <div className="stat-label">대지 면적 (평)</div>
+                            </div>
+                        </div>
+
+                        <div className="company-details fade-in">
+                            <div className="detail-item">
+                                <div className="detail-label">회사명</div>
+                                <div className="detail-value">주식회사 엠앤엠</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">대표이사</div>
+                                <div className="detail-value">김기준</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">설립일</div>
+                                <div className="detail-value">2018년 05월 11일</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">자본금</div>
+                                <div className="detail-value highlight">18억원</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">연매출액 (추정)</div>
+                                <div className="detail-value highlight">160억원</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">주요 고객사</div>
+                                <div className="detail-value">현대트랜시스</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">소재지</div>
+                                <div className="detail-value" style={{fontSize: '1rem'}}>충남 서산시 성연면 성연4로 198</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">핵심 사업</div>
+                                <div className="detail-value" style={{fontSize: '1rem'}}>DCT·A/T·감속기 재제조<br/>변속기 하우징 서브조립</div>
+                            </div>
+                            <div className="detail-item">
+                                <div className="detail-label">시설 규모</div>
+                                <div className="detail-value" style={{fontSize: '1rem'}}>공장동 860평<br/>사무동 240평</div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="products" style={{background: '#f8fafc'}}>
+                        <h2>생산 제품</h2>
+                        <div className="products-grid fade-in">
+                            <div className="product-card">
+                                <div className="product-header">
+                                    <h3>🔧 전차 변속기</h3>
+                                    <div className="product-capacity">200대/년</div>
+                                </div>
+                                <div className="product-body">
+                                    <p>중기 전용 변속기 재제조</p>
+                                </div>
+                            </div>
+                            <div className="product-card">
+                                <div className="product-header">
+                                    <h3>⚙️ 건식 DCT</h3>
+                                    <div className="product-capacity">2,400대/년</div>
+                                </div>
+                                <div className="product-body">
+                                    <p>7속 건식 DCT 전문 재생</p>
+                                </div>
+                            </div>
+                            <div className="product-card">
+                                <div className="product-header">
+                                    <h3>💧 습식 DCT</h3>
+                                    <div className="product-capacity">8,400대/년</div>
+                                </div>
+                                <div className="product-body">
+                                    <p>8속 습식 DCT 재생 라인</p>
+                                </div>
+                            </div>
+                            <div className="product-card">
+                                <div className="product-header">
+                                    <h3>⚡ EV 감속기</h3>
+                                    <div className="product-capacity">8,400대/년</div>
+                                </div>
+                                <div className="product-body">
+                                    <p>전기차 감속기 재제조</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="capabilities">
+                        <h2>핵심 역량</h2>
+                        <div className="capabilities-grid fade-in">
+                            <div className="capability-card">
+                                <div className="capability-icon">🎯</div>
+                                <h3>기술력</h3>
+                                <ul className="capability-list">
+                                    <li>DCT, A/T, 감속기 전문 재생 노하우 축적</li>
+                                    <li>분해, 조립 기술 숙련자 보유</li>
+                                    <li>재생 관련 장비 셋업 기술 보유</li>
+                                    <li>EOL/검사 장비 사양 및 셋업 검증 기술</li>
+                                </ul>
+                            </div>
+                            <div className="capability-card">
+                                <div className="capability-icon">🏗️</div>
+                                <h3>시설 및 장비</h3>
+                                <ul className="capability-list">
+                                    <li>V/Body 청정도 룸 구축</li>
+                                    <li>완전 재생 장비 구축</li>
+                                    <li>시스템 툴 및 토크값 저장</li>
+                                    <li>모터 분해 & 조립 설비 보유</li>
+                                </ul>
+                            </div>
+                            <div className="capability-card">
+                                <div className="capability-icon">💻</div>
+                                <h3>시스템 & 공정</h3>
+                                <ul className="capability-list">
+                                    <li>MES, Interlocking 시스템 구축</li>
+                                    <li>완전 재생 공정 완비</li>
+                                    <li>성능 검사 장비 구축</li>
+                                    <li>V/B Ass'y EOL 테스트 설비</li>
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div className="certifications fade-in" style={{marginTop: '4rem'}}>
+                            <div className="cert-card">
+                                <div className="cert-icon">🏆</div>
+                                <h3>IATF 16949</h3>
+                                <p>품질경영시스템 인증</p>
+                                <p style={{marginTop: '1rem', fontSize: '0.9rem', color: '#666'}}>
+                                    글로벌 표준의 자동차 산업 품질경영시스템
+                                </p>
+                            </div>
+                            <div className="cert-card">
+                                <div className="cert-icon">🛡️</div>
+                                <h3>ISO 45001</h3>
+                                <p>안전보건경영시스템 인증</p>
+                                <p style={{marginTop: '1rem', fontSize: '0.9rem', color: '#666'}}>
+                                    작업장 안전보건 체계적 경영시스템
+                                </p>
+                            </div>
+                            <div className="cert-card">
+                                <div className="cert-icon">✓</div>
+                                <h3>위험성평가</h3>
+                                <p>위험성평가 인증</p>
+                                <p style={{marginTop: '1rem', fontSize: '0.9rem', color: '#666'}}>
+                                    안전 위험요소 사전 평가 및 제거
+                                </p>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="history" style={{background: '#f8fafc'}}>
+                        <h2>회사 연혁</h2>
+                        <div className="timeline fade-in">
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2018</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ 주식회사 엠앤엠 설립</li>
+                                        <li>✓ 중기 T/M 해체 사업 시작</li>
+                                        <li>✓ 종감속기 서브조립 양산</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2019</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ 종감속기 서브조립 양산</li>
+                                        <li>✓ 성연공장 자가공장 매입/이전</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2020</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ 승용 재생라인 구축 및 Try-out</li>
+                                        <li>✓ 승용변속기(DCT) 재생 양산</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2021</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ 중기 인서트 작업 양산</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2022</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ 일체형 EV 감속기 재생 양산</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2023</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ 분리형 EV 감속기 재생 양산</li>
+                                        <li>✓ 습식 DCT(8속) 재생 양산</li>
+                                        <li>✓ IATF-16949 인증 취득</li>
+                                        <li>✓ ISO-45001 인증 취득</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2024</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ GEN2 DCT 재생 양산</li>
+                                        <li>✓ 신축공장 증축 및 창고 확장</li>
+                                        <li>✓ 위험성평가 인증 취득</li>
+                                    </ul>
+                                </div>
+                            </div>
+                            <div className="timeline-item">
+                                <div className="timeline-content">
+                                    <div className="timeline-year">2025</div>
+                                    <ul style={{listStyle: 'none'}}>
+                                        <li>✓ KIA A/T 전륜 8속 설비 구축 및 재생 양산</li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <section id="contact">
+                        <div className="contact-info fade-in">
+                            <h2 style={{color: 'white', marginBottom: '2rem'}}>연락처</h2>
+                            <div className="contact-grid">
+                                <div className="contact-item">
+                                    <h3>📍 주소</h3>
+                                    <p>충남 서산시 성연면 성연4로 198</p>
+                                </div>
+                                <div className="contact-item">
+                                    <h3>👤 대표이사</h3>
+                                    <p>김기준</p>
+                                </div>
+                                <div className="contact-item">
+                                    <h3>🏢 주요고객</h3>
+                                    <p>현대트랜시스</p>
+                                </div>
+                                <div className="contact-item">
+                                    <h3>🏭 시설규모</h3>
+                                    <p>대지 3,082평<br/>공장동 860평, 사무동 240평</p>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <footer>
+                        <p>&copy; 2025 주식회사 엠앤엠. All rights reserved.</p>
+                        <p style={{marginTop: '0.5rem', opacity: '0.7'}}>
+                            DCT, A/T, 감속기 전문 재제조 업체
+                        </p>
+                    </footer>
+                </>
+            );
+        }
+
+        ReactDOM.render(<App />, document.getElementById('root'));
+    </script>
+</body>
+</html>

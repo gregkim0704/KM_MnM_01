@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>소스코드 다운로드 - 엠앤엠</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', 'Malgun Gothic', sans-serif;
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+
+        h1 {
+            color: #0a2463;
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .subtitle {
+            text-align: center;
+            color: #666;
+            font-size: 1.1rem;
+            margin-bottom: 3rem;
+        }
+
+        .download-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .download-card {
+            background: #f8fafc;
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 5px solid #0a2463;
+            transition: all 0.3s;
+        }
+
+        .download-card:hover {
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transform: translateY(-5px);
+        }
+
+        .file-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .file-name {
+            font-size: 1.3rem;
+            font-weight: bold;
+            color: #0a2463;
+            margin-bottom: 0.5rem;
+        }
+
+        .file-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 1rem;
+            line-height: 1.6;
+        }
+
+        .file-size {
+            font-size: 0.85rem;
+            color: #999;
+            margin-bottom: 1rem;
+        }
+
+        .download-btn {
+            display: block;
+            width: 100%;
+            background: linear-gradient(135deg, #0a2463 0%, #1e4a8a 100%);
+            color: white;
+            padding: 0.8rem;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            text-align: center;
+        }
+
+        .download-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(10,36,99,0.3);
+        }
+
+        .info-box {
+            background: linear-gradient(135deg, #e0f2fe 0%, #dbeafe 100%);
+            padding: 2rem;
+            border-radius: 15px;
+            margin-bottom: 2rem;
+        }
+
+        .info-box h3 {
+            color: #0a2463;
+            font-size: 1.3rem;
+            margin-bottom: 1rem;
+        }
+
+        .info-box ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        .info-box ul li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #555;
+        }
+
+        .info-box ul li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: #0a2463;
+            font-weight: bold;
+        }
+
+        .back-btn {
+            display: inline-block;
+            background: #059669;
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #047857;
+            transform: translateY(-2px);
+        }
+
+        .footer {
+            text-align: center;
+            color: #666;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+            padding-top: 2rem;
+            border-top: 1px solid #e5e7eb;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📥 소스코드 다운로드</h1>
+        <p class="subtitle">엠앤엠 웹사이트 소스코드를 다운로드하실 수 있습니다</p>
+
+        <div class="info-box">
+            <h3>📦 포함된 파일</h3>
+            <ul>
+                <li><strong>index.html</strong> - 완성된 메인 웹사이트 (166KB)</li>
+                <li><strong>README.md</strong> - 프로젝트 문서 및 사용 가이드 (8KB)</li>
+                <li><strong>styles.css</strong> - 분리된 CSS 스타일시트 (2KB)</li>
+                <li><strong>mnm-website.html</strong> - 원본 백업 파일 (32KB)</li>
+            </ul>
+        </div>
+
+        <div class="download-grid">
+            <div class="download-card">
+                <div class="file-icon">📄</div>
+                <div class="file-name">index.html</div>
+                <div class="file-desc">
+                    완성된 메인 웹사이트입니다. 14개 섹션과 모든 기능이 포함되어 있습니다.
+                </div>
+                <div class="file-size">📦 크기: 166 KB</div>
+                <a href="index.html" download="mnm-index.html" class="download-btn">다운로드</a>
+            </div>
+
+            <div class="download-card">
+                <div class="file-icon">📘</div>
+                <div class="file-name">README.md</div>
+                <div class="file-desc">
+                    프로젝트 개요, 기능 설명, 배포 방법 등이 담긴 완전한 문서입니다.
+                </div>
+                <div class="file-size">📦 크기: 8 KB</div>
+                <a href="README.md" download="mnm-README.md" class="download-btn">다운로드</a>
+            </div>
+
+            <div class="download-card">
+                <div class="file-icon">🎨</div>
+                <div class="file-name">styles.css</div>
+                <div class="file-desc">
+                    기본 CSS 스타일시트입니다. 필요 시 커스터마이징 가능합니다.
+                </div>
+                <div class="file-size">📦 크기: 2 KB</div>
+                <a href="styles.css" download="mnm-styles.css" class="download-btn">다운로드</a>
+            </div>
+
+            <div class="download-card">
+                <div class="file-icon">💾</div>
+                <div class="file-name">mnm-website.html</div>
+                <div class="file-desc">
+                    초기 버전의 백업 파일입니다. 원본 소스 참고용입니다.
+                </div>
+                <div class="file-size">📦 크기: 32 KB</div>
+                <a href="mnm-website.html" download="mnm-website-backup.html" class="download-btn">다운로드</a>
+            </div>
+        </div>
+
+        <div class="info-box">
+            <h3>🚀 사용 방법</h3>
+            <ul>
+                <li><strong>즉시 사용:</strong> index.html 파일을 브라우저에서 열면 바로 실행됩니다</li>
+                <li><strong>로컬 서버:</strong> python -m http.server 또는 Live Server 사용</li>
+                <li><strong>배포:</strong> Netlify, Vercel, GitHub Pages 등에 업로드</li>
+                <li><strong>커스터마이징:</strong> HTML 파일을 텍스트 에디터로 수정</li>
+            </ul>
+        </div>
+
+        <div style="text-align: center;">
+            <a href="index.html" class="back-btn">← 메인 웹사이트로 돌아가기</a>
+        </div>
+
+        <div class="footer">
+            <p><strong>주식회사 엠앤엠</strong> - DCT, A/T, 감속기 전문 재제조 업체</p>
+            <p style="margin-top: 0.5rem;">Website Developed by <strong>한국인프라연구원(주)</strong></p>
+            <p style="margin-top: 0.5rem;">📧 infrastructure@kakao.com | 📞 010-9143-0800</p>
+        </div>
+    </div>
+
+    <script>
+        // 다운로드 클릭 시 알림
+        document.querySelectorAll('.download-btn').forEach(btn => {
+            btn.addEventListener('click', function(e) {
+                const fileName = this.previousElementSibling.previousElementSibling.previousElementSibling.textContent;
+                setTimeout(() => {
+                    alert(`${fileName} 다운로드가 시작되었습니다! ✓`);
+                }, 100);
+            });
+        });
+    </script>
+</body>
+</html>
